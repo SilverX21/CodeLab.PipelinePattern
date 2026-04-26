@@ -16,7 +16,7 @@ public class MinimumIncomeRule : IEligibilityContext
         // Hard floor: applicants below €20,000 annual income cannot service any loan.
         if (context.LoanApplication.AnnualIncome < 20_000)
         {
-            context.Reject("Annual income below minimum theshold (20,000 €)");
+            context.Reject("Annual income below minimum threshold (20,000 €)");
         }
     }
 }
