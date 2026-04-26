@@ -18,7 +18,8 @@ In this project, the pipeline evaluates a `LoanApplication` through a series of 
 │  Registers: AgeRule, MinimumIncomeRule, DebtToIncomeRule,   │
 │             LoanAmountRule, EmploymentRule, EligibilityPipeline │
 └───────────────────────────┬─────────────────────────────────┘
-                            │ injects IEnumerable<IEligibilityContext>
+                            │ DI resolves EligibilityPipeline,
+                            │ injecting IEnumerable<IEligibilityContext>
                             ▼
                   ┌─────────────────────┐
                   │  EligibilityPipeline │  ← orchestrator
@@ -107,6 +108,8 @@ On completion: derives final status from warning count:
 | `LoanAmountRule` | 40 | Requested amount < €1,000 | Requested amount > €100,000 |
 | `EmploymentRule` | 50 | Unemployed with income < €30,000 | Self-employed for < 2 years |
 
+> **Note on `LoanApplication.Status` and `LoanApplication.Reasons`:** These properties exist on the input model but are **not used or set by the pipeline**. The pipeline output is always a separate `LoanDecision` object. Treat `LoanApplication` as a pure input — the Anti-Patterns section explains why rules must not write back to it.
+
 ---
 
 ## Execution Flow
@@ -159,6 +162,8 @@ To add a new eligibility rule, follow these three steps:
 
 **1. Implement `IEligibilityContext`**
 
+> **Note:** The example below uses a hypothetical `CreditScore` property on `LoanApplication` to illustrate the pattern. In practice, add any new fields your rule needs to `LoanApplication` first.
+
 ```csharp
 // Rule/CreditScoreRule.cs
 namespace CodeLab.PipelinePattern.Api.Rule;
@@ -195,3 +200,11 @@ That's it. The pipeline picks it up automatically at the correct position.
 **3. Verify the `Order`**
 
 Check the [Rules table](#rules) above and pick an `Order` value that places your rule in the right position relative to existing rules. Leave gaps between values.
+
+---
+
+## Notes on Incomplete Components
+
+### `LoanEligibilityService`
+
+`LoanEligibilityService` exists as a stub class in the project but is not yet implemented. It is the intended integration point between the HTTP layer and the pipeline — future work will move the pipeline invocation logic from the endpoint in `Program.cs` into this service.
