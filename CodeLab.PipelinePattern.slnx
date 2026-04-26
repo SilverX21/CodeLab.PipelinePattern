@@ -1,1 +1,5 @@
-<Solution />
+<Solution>
+  <Project Path="CodeLab.PipelinePattern.Api/CodeLab.PipelinePattern.Api.csproj" />
+  <Project Path="CodeLab.PipelinePattern.AppHost/CodeLab.PipelinePattern.AppHost.csproj" />
+  <Project Path="CodeLab.PipelinePattern.ServiceDefaults/CodeLab.PipelinePattern.ServiceDefaults.csproj" />
+</Solution>
