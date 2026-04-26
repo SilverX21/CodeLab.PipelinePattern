@@ -18,10 +18,10 @@ public class LoanApplication
     /// <summary>Unique identifier for this application.</summary>
     public int Id { get; set; }
 
-    /// <summary>Current status of the application. Populated on the output <see cref="LoanDecision"/>, not used as pipeline input.</summary>
+    /// <summary>Not used by the eligibility pipeline. Present for caller convenience; the pipeline always returns decisions via <see cref="LoanDecision"/>.</summary>
     public LoanStatus Status { get; set; }
 
-    /// <summary>Reasons associated with the current status. Populated on the output <see cref="LoanDecision"/>, not used as pipeline input.</summary>
+    /// <summary>Not used by the eligibility pipeline. Present for caller convenience; the pipeline always returns decisions via <see cref="LoanDecision"/>.</summary>
     public List<string> Reasons { get; set; }
 
     /// <summary>The applicant's gross annual income in euros. Used by <c>MinimumIncomeRule</c>, <c>DebtToIncomeRule</c>, and <c>EmploymentRule</c>.</summary>
@@ -52,7 +52,7 @@ public sealed class LoanDecision
     /// <summary>The ID of the <see cref="LoanApplication"/> this decision corresponds to.</summary>
     public int ApplicationId { get; set; }
 
-    /// <summary>The final eligibility status determined by the pipeline.</summary>
+    /// <summary>The final eligibility status determined by the pipeline. See <see cref="LoanStatus"/> for all possible values.</summary>
     public LoanStatus Status { get; set; }
 
     /// <summary>
